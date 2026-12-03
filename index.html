@@ -1,226 +1,616 @@
 
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Security Operations Center</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d16;color:#e8edf5;font-family:Arial,sans-serif}
-header{background:#101a2a;border-bottom:2px solid #b52d38;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:15px;font-weight:bold;letter-spacing:1px}
-.live{color:#ff626b;font-size:11px}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.eyebrow{color:#7f9cbd;font-size:11px;letter-spacing:2px;margin-bottom:12px}
-.hero{background:linear-gradient(120deg,#29151d,#111b2a);border:1px solid #79313b;padding:28px;margin-bottom:22px}
-.hero h1{color:#ff626b;font-size:25px;margin:12px 0}
-.hero p{font-size:13px;line-height:1.8;color:#c1cbd8}
-.tag{display:inline-block;background:#66212b;color:#ffb4b8;padding:7px 11px;font-size:10px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
-.card{background:#111a28;border:1px solid #26374c;padding:19px}
-.card small{color:#8fa2ba;font-size:11px;display:block;margin-bottom:10px}
-.card strong{font-size:14px;overflow-wrap:anywhere}
-.red{color:#ff626b}.gold{color:#e6bd70}.blue{color:#79b8ed}
-.section{background:#111a28;border:1px solid #26374c;margin-bottom:20px;padding:22px}
-.section h2{font-size:13px;letter-spacing:1px;border-bottom:1px solid #29394e;padding-bottom:14px;margin-bottom:17px}
-.profile{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{background:#192537;padding:15px;border-left:3px solid #9d3540}
-.field small{display:block;color:#91a2b9;font-size:11px;margin-bottom:8px}
-.field strong{font-size:13px}
-.log{background:#050a10;border:1px solid #27374a;padding:17px;font:12px/2 monospace;color:#9ac9a8;min-height:190px;overflow-wrap:anywhere}
-.loghead{color:#83b9ec;border-bottom:1px solid #26374c;padding-bottom:10px;margin-bottom:10px}
-.progress{height:6px;background:#293445;margin-top:17px}
-.bar{height:100%;width:0;background:#d34450;transition:width .6s}
-.muted{color:#8795a8;font-size:11px;margin-top:12px;line-height:1.8}
-footer{text-align:center;padding:25px;color:#718097;font-size:10px}
-@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.profile{grid-template-columns:1fr}.hero h1{font-size:20px}header{padding:15px}.logo{font-size:11px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo">◆ CYBER SECURITY OPERATIONS</div>
- <div class="live">●MONITORING</div>
-</header>
-
-<main>
- <div class="eyebrow">XAVFSIZLIK MONITORINGI / HODISA KARTASI</div>
-
- <section class="hero">
-  <span class="tag">YUQORI DARAJALI OGOHLANTIRISH</span>
-  <h1>⚠ RUXSATSIZ FAOLIYAT ALOMATLARI ANIQLANDI</h1>
-  <p>Raqamli xavfsizlik monitoringi davomida shubhali faoliyat belgilari qayd etildi. Texnik diagnostika va hodisa tahlili davom etmoqda.</p>
- </section>
-
- <div class="grid">
-  <div class="card"><small>HODISA ID</small><strong class="blue">CD-88421</strong></div>
-  <div class="card"><small>XAVF DARAJASI</small><strong class="red">JIDDIY</strong></div>
-  <div class="card"><small>JARAYON HOLATI</small><strong class="gold">TAHLIL</strong></div>
- </div>
-
- <section class="section">
-  <h2>SUBYEKT MA'LUMOTLARI</h2>
-  <div class="profile">
-   <div class="field"><small>F.I.Sh.</small><strong>Mamadyusupov Fozilbek Furqat o‘g‘li</strong></div>
-   <div class="field"><small>IP</small><strong id="ip" class="gold">DEMO IP</strong></div>
-   <div class="field"><small>SANA</small><strong id="date"></strong></div>
-   <div class="field"><small>VAQT</small><strong id="time"></strong></div>
-   <div class="field"><small>MA'LUMOT MANBASI</small><strong class="blue">NAMOYISH MA'LUMOTI</strong></div>
-  </div>
- </section>
-
- <section class="section">
-  <h2>TEXNIK HODISALAR JURNALI</h2>
-  <div class="log">
-   <div class="loghead">SECURITY EVENT LOG // DEMONSTRATION</div>
-   <div id="logs"></div>
-  </div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="muted">Vizual diagnostika  · Tarmoq tekshiruvi bajarilmoqda</div>
- </section>
-
- <section class="section">
-  <h2>HUQUQIY VA TEXNIK ESLATMA</h2>
-  <p class="muted"> O‘zbekiston Respublikasida kiberxavfsizlikni ta’minlash va kibertahdidlarning oldini olish vazirligi: XAVFSIZLIK HODISASI BO‘YICHA AXBOROTNOMA.
-
-BOSQICH: Ruxsatsiz raqamli jinoiy faoliyat alomatlari yuzasidan dastlabki tahlil.
-
-Hurmatli Mamadyusupov Fozilbek Furqat o‘g‘li!
-
-Raqamli xavfsizlik monitoringi jarayonida qayd etilgan hodisa yuzasidan dastlabki texnik tahlil ishlari amalga oshirildi.
-
-Tahlil davomida ayrim shubhali faoliyat alomatlari qayd etilgan bo‘lib, mazkur hodisa bo‘yicha qo‘shimcha texnik tekshiruv zarur deb topildi.
-
-Hodisa tafsilotlari, qayd etilgan texnik ma’lumotlar va mavjud axborotlar qo‘shimcha o‘rganish uchun ajratilgan.
-
-Keyingi bosqich: hodisa bo‘yicha tahliliy ma’lumotlar ko‘rib chiqilgach, zarur bo‘lsa, qo‘shimcha ma’lumot olish uchun foydalanuvchi bilan aloqa o‘rnatiladi.
-
-Hodisa identifikatori: CD-88421
-Holat: Dastlabki texnik tahlil
-Xavf darajasi: Yuqori
-
-Mazkur O‘zbekiston Respublikasida kiberxavfsizlikni ta’minlash va kibertahdidlarning oldini olish vazirligi  doirasida , davlat organining rasmiy xabarnomasi va chaqiruvi hisoblanadi. Bu rasmiy xabarnoma, jinoyat ishi va huquqiy qaror hisoblanadi. Chaqiruv kuni 3 ish kunida amalga oshiriladi.</p>
- </section>
-</main>
-
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRITICAL SECURITY INCIDENT</title>
 
 <style>
-.security-footer {
-    width: 100%;
-    background: #080d16;
-    border-top: 1px solid #26374c;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #ff2525;
+    --dark-red: #8b0000;
+    --bg: #080707;
+    --panel: #100909;
+    --text: #e8dede;
+    --muted: #a58c8c;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #310707 0%, #100606 40%, #050505 100%);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
     padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 0, 0, 0.025) 0px,
+        rgba(255, 0, 0, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    animation: scanlines 8s linear infinite;
+}
+
+@keyframes scanlines {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.top-warning {
+    text-align: center;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    border: 1px solid rgba(255, 30, 30, 0.45);
+    background: rgba(80, 0, 0, 0.2);
+    padding: 13px 8px;
+    margin-bottom: 28px;
+    animation: warningPulse 1.8s infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 0, 0, 0.15);
+        border-color: rgba(255, 30, 30, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 22px rgba(255, 0, 0, 0.35);
+        border-color: rgba(255, 30, 30, 0.9);
+    }
+}
+
+.skull {
+    text-align: center;
+    font-size: 72px;
+    margin: 10px 0 18px;
+    cursor: pointer;
+    user-select: none;
+    filter: drop-shadow(0 0 12px red);
+    animation: skullPulse 2s ease-in-out infinite;
+}
+
+@keyframes skullPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px #8b0000);
+    }
+    50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 25px #ff0000);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: var(--red);
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+    0%, 92%, 100% {
+        transform: translate(0);
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+    93% {
+        transform: translate(-2px, 1px);
+        text-shadow: 3px 0 red, -3px 0 darkred;
+    }
+    95% {
+        transform: translate(2px, -1px);
+        text-shadow: -3px 0 red, 3px 0 darkred;
+    }
+    97% {
+        transform: translate(0);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: #c7aaaa;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 30px;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(30, 8, 8, 0.95), rgba(10, 5, 5, 0.98));
+    border: 1px solid rgba(180, 20, 20, 0.45);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 18px rgba(120, 0, 0, 0.12);
+    animation: panelAppear 0.8s ease both;
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-title {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+.clock-panel {
+    text-align: center;
+}
+
+.clock-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.date {
+    color: #d6baba;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.time {
+    color: #ff3838;
+    font-family: "Courier New", monospace;
+    font-size: clamp(30px, 7vw, 44px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+.timezone {
+    color: #806d6d;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.log-line {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
+    gap: 10px;
+    align-items: flex-start;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
 }
 
-.security-footer a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none !important;
-    color: #e8edf5 !important;
-    transition: 0.2s ease;
-}
-
-.security-footer a:visited,
-.security-footer a:active {
-    color: #e8edf5 !important;
-    text-decoration: none !important;
-}
-
-.security-footer a:hover {
-    color: #ff626b !important;
-}
-
-.security-footer img {
-    width: 45px;
-    height: 60px;
-    object-fit: contain;
+.log-icon {
+    color: var(--red);
+    font-weight: bold;
     flex-shrink: 0;
 }
 
-.security-footer h2 {
-    margin: 0;
-    color: #e8edf5 !important;
+.log-text {
+    color: #cdbaba;
+}
+
+.log-status {
+    color: #ff4141;
+    font-weight: bold;
+    margin-left: auto;
+    padding-left: 8px;
+}
+
+.data-warning {
+    border: 1px solid rgba(255, 0, 0, 0.65);
+    background: rgba(90, 0, 0, 0.18);
+    animation: dataPulse 2.5s infinite;
+}
+
+@keyframes dataPulse {
+    0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.08); }
+    50% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.2); }
+}
+
+.data-heading {
+    color: #ff3030;
     font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    transition: color 0.2s ease;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
 }
 
-.security-footer a:hover h2 {
-    color: #ff626b !important;
+.data-description {
+    color: #c9b3b3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 17px;
 }
 
-@media (max-width: 380px) {
-    .security-footer {
-        padding: 20px 10px;
+.risk-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 0, 0, 0.13);
+    font-size: 12px;
+}
+
+.risk-row:last-child {
+    border-bottom: none;
+}
+
+.risk-name {
+    color: #d8caca;
+}
+
+.risk-status {
+    color: #ff4545;
+    font-weight: bold;
+    text-align: right;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 0, 0, 0.13);
+    font-size: 12px;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-label {
+    color: #a88f8f;
+}
+
+.status-value {
+    color: #ff3939;
+    font-weight: bold;
+    text-align: right;
+}
+
+.final-status {
+    text-align: center;
+    color: #ff3030;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 18px 10px;
+    border: 1px solid rgba(255, 0, 0, 0.45);
+    background: rgba(100, 0, 0, 0.15);
+    margin-top: 22px;
+    animation: warningPulse 1.8s infinite;
+}
+
+.footer {
+    text-align: center;
+    color: #705858;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin-top: 24px;
+}
+
+#prankReveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.97);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.reveal-content {
+    max-width: 500px;
+    border: 1px solid #aaffaa;
+    background: #071007;
+    padding: 35px 25px;
+    box-shadow: 0 0 35px rgba(0, 255, 0, 0.15);
+    animation: revealIn 0.5s ease;
+}
+
+@keyframes revealIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.reveal-content h2 {
+    color: #65ff65;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.reveal-content p {
+    color: #d5ead5;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.reveal-content button {
+    margin-top: 25px;
+    border: 1px solid #65ff65;
+    background: transparent;
+    color: #65ff65;
+    padding: 12px 25px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.reveal-content button:hover {
+    background: #65ff65;
+    color: #061006;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
     }
 
-    .security-footer img {
-        width: 38px;
-        height: 52px;
+    .panel {
+        padding: 16px 13px;
     }
 
-    .security-footer h2 {
-        font-size: 14px;
+    .skull {
+        font-size: 60px;
+    }
+
+    .log-line {
+        font-size: 11px;
+    }
+
+    .status-row,
+    .risk-row {
+        font-size: 11px;
+    }
+
+    .top-warning {
+        font-size: 11px;
+        letter-spacing: 2px;
     }
 }
 </style>
+</head>
 
-<footer class="security-footer">
-    <a href="https://csec.uz/uz"
-       target="_blank"
-       rel="noopener noreferrer">
+<body>
 
-        <img src="Scuz.png" alt="CSEC">
+<div class="container">
 
-        <h2>Kiberxavfsizlik Markazi</h2>
+    <div class="top-warning">
+        ⚠ CRITICAL SECURITY ALERT ⚠
+    </div>
 
-    </a>
-</footer>
+    <div class="skull" id="skull">☠</div>
 
+    <h1>YOUR SYSTEM IS NO LONGER TRUSTED</h1>
 
+    <p class="subtitle">
+        Unauthorized privileged access detected.
+        Security perimeter breached.
+        Multiple indicators of compromise have been identified.
+    </p>
+
+    <div class="panel clock-panel">
+        <div class="clock-label">INCIDENT MONITORING TIME</div>
+        <div class="date" id="date">Loading date...</div>
+        <div class="time" id="time">00:00:00</div>
+        <div class="timezone">TASHKENT STANDARD TIME · UTC+5</div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-title">INCIDENT INVESTIGATION LOG</div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">Privileged access detected</span>
+            <span class="log-status">DETECTED</span>
+        </div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">System integrity verification</span>
+            <span class="log-status">FAILED</span>
+        </div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">Database security assessment</span>
+            <span class="log-status">CRITICAL</span>
+        </div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">Backup availability assessment</span>
+            <span class="log-status">AT RISK</span>
+        </div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">Security telemetry analysis</span>
+            <span class="log-status">DEGRADED</span>
+        </div>
+
+        <div class="log-line">
+            <span class="log-icon">[!]</span>
+            <span class="log-text">Forensic investigation</span>
+            <span class="log-status">INITIATED</span>
+        </div>
+    </div>
+
+    <div class="panel data-warning">
+        <div class="data-heading">⚠ DATA EXPOSURE WARNING</div>
+
+        <p class="data-description">
+            In a real security breach, compromised personal information
+            could potentially be accessed, copied, or transferred to
+            unauthorized parties. Such information may also be offered
+            for sale on underground or Dark Web marketplaces.
+        </p>
+
+        <div class="risk-row">
+            <span class="risk-name">Personal information</span>
+            <span class="risk-status">POTENTIAL RISK</span>
+        </div>
+
+        <div class="risk-row">
+            <span class="risk-name">Login credentials</span>
+            <span class="risk-status">POTENTIAL RISK</span>
+        </div>
+
+        <div class="risk-row">
+            <span class="risk-name">Financial information</span>
+            <span class="risk-status">POTENTIAL RISK</span>
+        </div>
+
+        <div class="risk-row">
+            <span class="risk-name">Private files and documents</span>
+            <span class="risk-status">POTENTIAL RISK</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-title">SECURITY INCIDENT STATUS</div>
+
+        <div class="status-row">
+            <span class="status-label">INCIDENT LEVEL</span>
+            <span class="status-value">CRITICAL / LEVEL 5</span>
+        </div>
+
+        <div class="status-row">
+            <span class="status-label">THREAT LEVEL</span>
+            <span class="status-value">EXTREME</span>
+        </div>
+
+        <div class="status-row">
+            <span class="status-label">SYSTEM STATUS</span>
+            <span class="status-value">COMPROMISED</span>
+        </div>
+
+        <div class="status-row">
+            <span class="status-label">DATA INTEGRITY</span>
+            <span class="status-value">UNVERIFIED</span>
+        </div>
+
+        <div class="status-row">
+            <span class="status-label">RECOVERY STATUS</span>
+            <span class="status-value">UNDER REVIEW</span>
+        </div>
+
+        <div class="final-status">
+            ☠ SECURITY STATUS: CRITICAL ☠
+        </div>
+    </div>
+
+    <div class="footer">
+        SIMULATED SECURITY INCIDENT · PRANK<br>
+        THIS IS A VISUAL SIMULATION
+    </div>
+
+</div>
+
+<div id="prankReveal">
+    <div class="reveal-content">
+        <h2>😄 PRANK!</h2>
+        <p>
+            No system was breached.<br>
+            No personal information was accessed, copied or sold.<br>
+            Nothing was damaged or deleted.<br><br>
+            Everything is fine! 😄
+        </p>
+        <button onclick="closePrank()">CLOSE</button>
+    </div>
+</div>
 
 <script>
-const now=new Date();
-document.getElementById("date").textContent=
- now.toLocaleDateString("uz-UZ");
-document.getElementById("time").textContent=
- now.toLocaleTimeString("uz-UZ");
+/* Live Tashkent date and time */
+function updateClock() {
+    const now = new Date();
 
-const ips=["192.0.2.45","198.51.100.27","203.0.113.84"];
-document.getElementById("ip").textContent=
- ips[Math.floor(Math.random()*ips.length)];
+    const dateOptions = {
+        timeZone: "Asia/Tashkent",
+        year: "numeric",
+        month: "long",
+        day: "2-digit",
+        weekday: "long"
+    };
 
-const messages=[
-"Monitoring interfeysi ishga tushdi",
-"Brauzer muhiti ko‘rib chiqildi",
-"Namoyish hodisasi qayd etildi",
-"Vizual diagnostika davom etmoqda",
-"Monitoring holati yangilandi",
-"Texnik jurnal yangilandi"
-];
-let i=0,v=0;
-function logUpdate(){
- const el=document.createElement("div");
- el.textContent="["+new Date().toLocaleTimeString("uz-UZ")+"] "+messages[i];
- document.getElementById("logs").appendChild(el);
- if(document.getElementById("logs").children.length>7)
- document.getElementById("logs").firstChild.remove();
- i=(i+1)%messages.length;
- v=v>=90?10:v+15;
- document.getElementById("bar").style.width=v+"%";
+    const timeOptions = {
+        timeZone: "Asia/Tashkent",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    };
+
+    document.getElementById("date").textContent =
+        new Intl.DateTimeFormat("en-US", dateOptions).format(now);
+
+    document.getElementById("time").textContent =
+        new Intl.DateTimeFormat("en-GB", timeOptions).format(now);
 }
-logUpdate();
-setInterval(logUpdate,2200);
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* Click the skull 50 times to reveal the prank */
+let skullClicks = 0;
+
+document.getElementById("skull").addEventListener("click", function() {
+    skullClicks++;
+
+    if (skullClicks >= 50) {
+        document.getElementById("prankReveal").style.display = "flex";
+    }
+});
+
+function closePrank() {
+    document.getElementById("prankReveal").style.display = "none";
+}
 </script>
 
 </body>
