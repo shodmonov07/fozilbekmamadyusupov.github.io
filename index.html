@@ -105,71 +105,90 @@ Mazkur O‘zbekiston Respublikasida kiberxavfsizlikni ta’minlash va kibertahdi
  </section>
 </main>
 
-<footer>CYBER SECURITY OPERATIONS CENTER
-  
-  <style>
+<footer>CYBER SECURITY OPERATIONS CENTER</footer>
 
-
-.security-footer img {
-
-    width: 45px;
-
-    height: 60px;
-
-    object-fit: contain;
-
-}
-
-
-
-</style>
-
-<footer class="security-footer">
-
-    <a href="https://csec.uz/uz"
-
-       target="_blank"
-
-       rel="noopener noreferrer">
-
-        <img src="Scuz.png"
-
-             alt="CSEC">
-
- <h2>Kiberxavfsizlik Markazi</h2>
-  
-   </footer>
 
 <style>
-
-
-.security-footer img {
-
-    width: 45px;
-
-    height: 60px;
-
-    object-fit: contain;
-
+.security-footer {
+    width: 100%;
+    background: #080d16;
+    border-top: 1px solid #26374c;
+    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
 }
 
+.security-footer a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none !important;
+    color: #e8edf5 !important;
+    transition: 0.2s ease;
+}
 
+.security-footer a:visited,
+.security-footer a:active {
+    color: #e8edf5 !important;
+    text-decoration: none !important;
+}
 
+.security-footer a:hover {
+    color: #ff626b !important;
+}
+
+.security-footer img {
+    width: 45px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.security-footer h2 {
+    margin: 0;
+    color: #e8edf5 !important;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: color 0.2s ease;
+}
+
+.security-footer a:hover h2 {
+    color: #ff626b !important;
+}
+
+@media (max-width: 380px) {
+    .security-footer {
+        padding: 20px 10px;
+    }
+
+    .security-footer img {
+        width: 38px;
+        height: 52px;
+    }
+
+    .security-footer h2 {
+        font-size: 14px;
+    }
+}
 </style>
 
 <footer class="security-footer">
-
     <a href="https://csec.uz/uz"
-
        target="_blank"
-
        rel="noopener noreferrer">
 
-        <img src="Scuz.png"
+        <img src="Scuz.png" alt="CSEC">
 
-             alt="CSEC">
+        <h2>Kiberxavfsizlik Markazi</h2>
 
- <h2>Kiberxavfsizlik Markazi</h2>
+    </a>
+</footer>
+
+
 
 <script>
 const now=new Date();
