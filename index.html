@@ -1,86 +1,127 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Personal website of Fozilbek Mamadyusupov">
-<title>Fozilbek Mamadyusupov</title>
-<link rel="stylesheet" href="style.css">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Security Operations Center</title>
 <style>
-.portrait {
-    display: block;
-    width: 240px;
-    max-width: 85%;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto 38px;
-    border-radius: 0;
-}
-@media (max-width: 600px) {
-    .portrait {
-        width: 220px !important;
-        max-width: 85% !important;
-        height: auto !important;
-        aspect-ratio: auto !important;
-        object-fit: contain !important;
-    }
-    
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d16;color:#e8edf5;font-family:Arial,sans-serif}
+header{background:#101a2a;border-bottom:2px solid #b52d38;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:15px;font-weight:bold;letter-spacing:1px}
+.live{color:#ff626b;font-size:11px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.eyebrow{color:#7f9cbd;font-size:11px;letter-spacing:2px;margin-bottom:12px}
+.hero{background:linear-gradient(120deg,#29151d,#111b2a);border:1px solid #79313b;padding:28px;margin-bottom:22px}
+.hero h1{color:#ff626b;font-size:25px;margin:12px 0}
+.hero p{font-size:13px;line-height:1.8;color:#c1cbd8}
+.tag{display:inline-block;background:#66212b;color:#ffb4b8;padding:7px 11px;font-size:10px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+.card{background:#111a28;border:1px solid #26374c;padding:19px}
+.card small{color:#8fa2ba;font-size:11px;display:block;margin-bottom:10px}
+.card strong{font-size:14px;overflow-wrap:anywhere}
+.red{color:#ff626b}.gold{color:#e6bd70}.blue{color:#79b8ed}
+.section{background:#111a28;border:1px solid #26374c;margin-bottom:20px;padding:22px}
+.section h2{font-size:13px;letter-spacing:1px;border-bottom:1px solid #29394e;padding-bottom:14px;margin-bottom:17px}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{background:#192537;padding:15px;border-left:3px solid #9d3540}
+.field small{display:block;color:#91a2b9;font-size:11px;margin-bottom:8px}
+.field strong{font-size:13px}
+.log{background:#050a10;border:1px solid #27374a;padding:17px;font:12px/2 monospace;color:#9ac9a8;min-height:190px;overflow-wrap:anywhere}
+.loghead{color:#83b9ec;border-bottom:1px solid #26374c;padding-bottom:10px;margin-bottom:10px}
+.progress{height:6px;background:#293445;margin-top:17px}
+.bar{height:100%;width:0;background:#d34450;transition:width .6s}
+.muted{color:#8795a8;font-size:11px;margin-top:12px;line-height:1.8}
+footer{text-align:center;padding:25px;color:#718097;font-size:10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.profile{grid-template-columns:1fr}.hero h1{font-size:20px}header{padding:15px}.logo{font-size:11px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3S2JJQX5Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-Y3S2JJQX5Z');
-</script>
 </head>
-
 <body>
-<main class="container">
 
-<header class="site-header hero">
-<img class="portrait" src="fozilbek.jpg" alt="Fozilbek Mamadyusupov">
+<header>
+ <div class="logo">◆ CYBER SECURITY OPERATIONS</div>
+ <div class="live">● DEMO MONITORING</div>
+</header>
 
-<h1>Fozilbek Mamadyusupov</h1>
-    
-<h1>AT LEAST 6.25% GROWTH EVERY DAY✅</h1>    
-<p class="lead">...beyond my professional pursuits, 
-    my core philosophy is rooted in making a meaningful impact as a 
-    <strong>HUMAN</strong> being. 
-    I strive to live a life of purpose and leave behind a legacy of kindness and positive change, 
-    ensuring my contributions truly matter to the world.</p>
+<main>
+ <div class="eyebrow">XAVFSIZLIK MONITORINGI / HODISA KARTASI</div>
 
+ <section class="hero">
+  <span class="tag">YUQORI DARAJALI OGOHLANTIRISH</span>
+  <h1>⚠ RUXSATSIZ FAOLIYAT ALOMATLARI ANIQLANDI</h1>
+  <p>Raqamli xavfsizlik monitoringi davomida shubhali faoliyat belgilari qayd etildi. Texnik diagnostika va hodisa tahlili davom etmoqda.</p>
+ </section>
 
-<hr class="divider">
+ <div class="grid">
+  <div class="card"><small>HODISA ID</small><strong class="blue">DEMO-88421</strong></div>
+  <div class="card"><small>XAVF DARAJASI</small><strong class="red">YUQORI</strong></div>
+  <div class="card"><small>JARAYON HOLATI</small><strong class="gold">TAHLIL</strong></div>
+ </div>
 
-<nav class="nav" aria-label="Main navigation">
-<a href="reading.html">Reading</a>
-<a href="education.html">Education</a>
-<a href="travel.html">Travel</a>
-<a href="achievements.html">Achievements</a>
-<a href="personalresearches.html">Personal Researches</a>   
-</nav>
+ <section class="section">
+  <h2>SUBYEKT MA'LUMOTLARI</h2>
+  <div class="profile">
+   <div class="field"><small>F.I.SH.</small><strong>Mamadyusupov Fozilbek Furqat o‘g‘li</strong></div>
+   <div class="field"><small>HUDUD</small><strong>Toshkent viloyati, Zangiota tumani</strong></div>
+   <div class="field"><small>IP MANZIL</small><strong id="ip" class="gold">DEMO IP</strong></div>
+   <div class="field"><small>SAHIFAGA KIRILGAN SANA</small><strong id="date"></strong></div>
+   <div class="field"><small>SAHIFAGA KIRILGAN VAQT</small><strong id="time"></strong></div>
+   <div class="field"><small>MA'LUMOT MANBASI</small><strong class="blue">NAMOYISH MA'LUMOTI</strong></div>
+  </div>
+ </section>
 
-<hr class="divider">
+ <section class="section">
+  <h2>TEXNIK HODISALAR JURNALI</h2>
+  <div class="log">
+   <div class="loghead">SECURITY EVENT LOG // DEMONSTRATION</div>
+   <div id="logs"></div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="muted">Vizual diagnostika animatsiyasi · Haqiqiy tarmoq tekshiruvi bajarilmaydi</div>
+ </section>
 
-<section>
-<h2 class="label">Contact</h2>
-
-<nav class="contact" aria-label="Contact links">
-<a href="https://t.me/fozilbek_mamadyusupov" target="_blank" rel="noopener noreferrer">Telegram</a>
-<a href="https://www.linkedin.com/in/fozilbek-mamadyusupov-42b130402/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-<a href="https://t.me/fozilbekmamadyusupov" target="_blank" rel="noopener noreferrer">Channel</a>
-<a href="mailto:fozilbekk898@gmail.com">Email</a>
-</nav>
-</section>
-
-<footer>© Fozilbek Mamadyusupov</footer>
-
+ <section class="section">
+  <h2>HUQUQIY VA TEXNIK ESLATMA</h2>
+  <p class="muted">Ushbu mustaqil namoyish interfeysi davlat organiga tegishli emas. Undagi shaxsiy ma'lumotlar, hodisa raqami va texnik statuslar namoyish uchun kiritilgan. Bu rasmiy xabarnoma, jinoyat ishi yoki huquqiy qaror hisoblanmaydi.</p>
+ </section>
 </main>
-<script src="content-manager.js"></script>
+
+<footer>CYBER SECURITY OPERATIONS CENTER · INDEPENDENT DEMO</footer>
+
+<script>
+const now=new Date();
+document.getElementById("date").textContent=
+ now.toLocaleDateString("uz-UZ");
+document.getElementById("time").textContent=
+ now.toLocaleTimeString("uz-UZ");
+
+const ips=["192.0.2.45","198.51.100.27","203.0.113.84"];
+document.getElementById("ip").textContent=
+ ips[Math.floor(Math.random()*ips.length)];
+
+const messages=[
+"Monitoring interfeysi ishga tushdi",
+"Brauzer muhiti ko‘rib chiqildi",
+"Namoyish hodisasi qayd etildi",
+"Vizual diagnostika davom etmoqda",
+"Monitoring holati yangilandi",
+"Texnik jurnal yangilandi"
+];
+let i=0,v=0;
+function logUpdate(){
+ const el=document.createElement("div");
+ el.textContent="["+new Date().toLocaleTimeString("uz-UZ")+"] "+messages[i];
+ document.getElementById("logs").appendChild(el);
+ if(document.getElementById("logs").children.length>7)
+ document.getElementById("logs").firstChild.remove();
+ i=(i+1)%messages.length;
+ v=v>=90?10:v+15;
+ document.getElementById("bar").style.width=v+"%";
+}
+logUpdate();
+setInterval(logUpdate,2200);
+</script>
 </body>
 </html>
