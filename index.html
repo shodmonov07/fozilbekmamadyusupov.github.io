@@ -1,616 +1,85 @@
-
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRITICAL SECURITY INCIDENT</title>
+<meta name="description" content="Personal website of Fozilbek Mamadyusupov">
+<title>Fozilbek Mamadyusupov</title>
+<link rel="stylesheet" href="style.css">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.portrait {
+    display: block;
+    width: 240px;
+    max-width: 85%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 38px;
+    border-radius: 0;
 }
-
-:root {
-    --red: #ff2525;
-    --dark-red: #8b0000;
-    --bg: #080707;
-    --panel: #100909;
-    --text: #e8dede;
-    --muted: #a58c8c;
-}
-
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #310707 0%, #100606 40%, #050505 100%);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 25px 15px;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background: repeating-linear-gradient(
-        0deg,
-        rgba(255, 0, 0, 0.025) 0px,
-        rgba(255, 0, 0, 0.025) 1px,
-        transparent 1px,
-        transparent 4px
-    );
-    animation: scanlines 8s linear infinite;
-}
-
-@keyframes scanlines {
-    from { transform: translateY(0); }
-    to { transform: translateY(40px); }
-}
-
-.container {
-    position: relative;
-    z-index: 1;
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-.top-warning {
-    text-align: center;
-    color: var(--red);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    border: 1px solid rgba(255, 30, 30, 0.45);
-    background: rgba(80, 0, 0, 0.2);
-    padding: 13px 8px;
-    margin-bottom: 28px;
-    animation: warningPulse 1.8s infinite;
-}
-
-@keyframes warningPulse {
-    0%, 100% {
-        box-shadow: 0 0 5px rgba(255, 0, 0, 0.15);
-        border-color: rgba(255, 30, 30, 0.35);
+@media (max-width: 600px) {
+    .portrait {
+        width: 220px !important;
+        max-width: 85% !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
     }
-    50% {
-        box-shadow: 0 0 22px rgba(255, 0, 0, 0.35);
-        border-color: rgba(255, 30, 30, 0.9);
-    }
-}
-
-.skull {
-    text-align: center;
-    font-size: 72px;
-    margin: 10px 0 18px;
-    cursor: pointer;
-    user-select: none;
-    filter: drop-shadow(0 0 12px red);
-    animation: skullPulse 2s ease-in-out infinite;
-}
-
-@keyframes skullPulse {
-    0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 8px #8b0000);
-    }
-    50% {
-        transform: scale(1.08);
-        filter: drop-shadow(0 0 25px #ff0000);
-    }
-}
-
-h1 {
-    text-align: center;
-    color: var(--red);
-    font-size: clamp(25px, 5vw, 39px);
-    font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.2;
-    margin-bottom: 18px;
-    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-    animation: glitch 4s infinite;
-}
-
-@keyframes glitch {
-    0%, 92%, 100% {
-        transform: translate(0);
-        text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-    }
-    93% {
-        transform: translate(-2px, 1px);
-        text-shadow: 3px 0 red, -3px 0 darkred;
-    }
-    95% {
-        transform: translate(2px, -1px);
-        text-shadow: -3px 0 red, 3px 0 darkred;
-    }
-    97% {
-        transform: translate(0);
-    }
-}
-
-.subtitle {
-    text-align: center;
-    color: #c7aaaa;
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 620px;
-    margin: 0 auto 30px;
-}
-
-.panel {
-    background: linear-gradient(145deg, rgba(30, 8, 8, 0.95), rgba(10, 5, 5, 0.98));
-    border: 1px solid rgba(180, 20, 20, 0.45);
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 0 18px rgba(120, 0, 0, 0.12);
-    animation: panelAppear 0.8s ease both;
-}
-
-@keyframes panelAppear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.panel-title {
-    color: var(--red);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 17px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 0, 0, 0.2);
-}
-
-.clock-panel {
-    text-align: center;
-}
-
-.clock-label {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-.date {
-    color: #d6baba;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.time {
-    color: #ff3838;
-    font-family: "Courier New", monospace;
-    font-size: clamp(30px, 7vw, 44px);
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
-}
-
-.timezone {
-    color: #806d6d;
-    font-size: 11px;
-    margin-top: 9px;
-}
-
-.log-line {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    font-family: "Courier New", monospace;
-    font-size: 13px;
-    line-height: 1.7;
-    margin: 7px 0;
-    overflow-wrap: anywhere;
-}
-
-.log-icon {
-    color: var(--red);
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.log-text {
-    color: #cdbaba;
-}
-
-.log-status {
-    color: #ff4141;
-    font-weight: bold;
-    margin-left: auto;
-    padding-left: 8px;
-}
-
-.data-warning {
-    border: 1px solid rgba(255, 0, 0, 0.65);
-    background: rgba(90, 0, 0, 0.18);
-    animation: dataPulse 2.5s infinite;
-}
-
-@keyframes dataPulse {
-    0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.08); }
-    50% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.2); }
-}
-
-.data-heading {
-    color: #ff3030;
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 14px;
-}
-
-.data-description {
-    color: #c9b3b3;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 17px;
-}
-
-.risk-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 0, 0, 0.13);
-    font-size: 12px;
-}
-
-.risk-row:last-child {
-    border-bottom: none;
-}
-
-.risk-name {
-    color: #d8caca;
-}
-
-.risk-status {
-    color: #ff4545;
-    font-weight: bold;
-    text-align: right;
-}
-
-.status-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(255, 0, 0, 0.13);
-    font-size: 12px;
-}
-
-.status-row:last-child {
-    border-bottom: none;
-}
-
-.status-label {
-    color: #a88f8f;
-}
-
-.status-value {
-    color: #ff3939;
-    font-weight: bold;
-    text-align: right;
-}
-
-.final-status {
-    text-align: center;
-    color: #ff3030;
-    font-weight: 900;
-    font-size: 16px;
-    letter-spacing: 2px;
-    padding: 18px 10px;
-    border: 1px solid rgba(255, 0, 0, 0.45);
-    background: rgba(100, 0, 0, 0.15);
-    margin-top: 22px;
-    animation: warningPulse 1.8s infinite;
-}
-
-.footer {
-    text-align: center;
-    color: #705858;
-    font-size: 10px;
-    letter-spacing: 2px;
-    line-height: 2;
-    margin-top: 24px;
-}
-
-#prankReveal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: rgba(0, 0, 0, 0.97);
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    text-align: center;
-}
-
-.reveal-content {
-    max-width: 500px;
-    border: 1px solid #aaffaa;
-    background: #071007;
-    padding: 35px 25px;
-    box-shadow: 0 0 35px rgba(0, 255, 0, 0.15);
-    animation: revealIn 0.5s ease;
-}
-
-@keyframes revealIn {
-    from {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.reveal-content h2 {
-    color: #65ff65;
-    font-size: 32px;
-    margin-bottom: 18px;
-}
-
-.reveal-content p {
-    color: #d5ead5;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.reveal-content button {
-    margin-top: 25px;
-    border: 1px solid #65ff65;
-    background: transparent;
-    color: #65ff65;
-    padding: 12px 25px;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.reveal-content button:hover {
-    background: #65ff65;
-    color: #061006;
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 15px 10px;
-    }
-
-    .panel {
-        padding: 16px 13px;
-    }
-
-    .skull {
-        font-size: 60px;
-    }
-
-    .log-line {
-        font-size: 11px;
-    }
-
-    .status-row,
-    .risk-row {
-        font-size: 11px;
-    }
-
-    .top-warning {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
-}
+    
 </style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3S2JJQX5Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y3S2JJQX5Z');
+</script>
 </head>
 
 <body>
+<main class="container">
 
-<div class="container">
+<header class="site-header hero">
+<img class="portrait" src="fozilbek.jpg" alt="Fozilbek Mamadyusupov">
 
-    <div class="top-warning">
-        ⚠ CRITICAL SECURITY ALERT ⚠
-    </div>
+<h1>Fozilbek Mamadyusupov</h1>
+    
+<h1>AT LEAST 6.25% GROWTH EVERY DAY✅</h1>    
+<p class="lead">...beyond my professional pursuits, 
+    my core philosophy is rooted in making a meaningful impact as a 
+    <strong>HUMAN</strong> being. 
+    I strive to live a life of purpose and leave behind a legacy of kindness and positive change, 
+    ensuring my contributions truly matter to the world.</p>
 
-    <div class="skull" id="skull">☠</div>
 
-    <h1>YOUR SYSTEM IS NO LONGER TRUSTED</h1>
+<hr class="divider">
 
-    <p class="subtitle">
-        Unauthorized privileged access detected.
-        Security perimeter breached.
-        Multiple indicators of compromise have been identified.
-    </p>
+<nav class="nav" aria-label="Main navigation">
+<a href="reading.html">Reading</a>
+<a href="education.html">Education</a>
+<a href="travel.html">Travel</a>
+<a href="achievements.html">Achievements</a>
+<a href="personalresearches.html">Personal Researches</a>   
+</nav>
 
-    <div class="panel clock-panel">
-        <div class="clock-label">INCIDENT MONITORING TIME</div>
-        <div class="date" id="date">Loading date...</div>
-        <div class="time" id="time">00:00:00</div>
-        <div class="timezone">TASHKENT STANDARD TIME · UTC+5</div>
-    </div>
+<hr class="divider">
 
-    <div class="panel">
-        <div class="panel-title">INCIDENT INVESTIGATION LOG</div>
+<section>
+<h2 class="label">Contact</h2>
 
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">Privileged access detected</span>
-            <span class="log-status">DETECTED</span>
-        </div>
+<nav class="contact" aria-label="Contact links">
+<a href="https://t.me/fozilbek_mamadyusupov" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a href="https://www.linkedin.com/in/fozilbek-mamadyusupov-42b130402/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://t.me/fozilbekmamadyusupov" target="_blank" rel="noopener noreferrer">Channel</a>
+<a href="mailto:fozilbekk898@gmail.com">Email</a>
+</nav>
+</section>
 
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">System integrity verification</span>
-            <span class="log-status">FAILED</span>
-        </div>
+<footer>© Fozilbek Mamadyusupov</footer>
 
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">Database security assessment</span>
-            <span class="log-status">CRITICAL</span>
-        </div>
-
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">Backup availability assessment</span>
-            <span class="log-status">AT RISK</span>
-        </div>
-
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">Security telemetry analysis</span>
-            <span class="log-status">DEGRADED</span>
-        </div>
-
-        <div class="log-line">
-            <span class="log-icon">[!]</span>
-            <span class="log-text">Forensic investigation</span>
-            <span class="log-status">INITIATED</span>
-        </div>
-    </div>
-
-    <div class="panel data-warning">
-        <div class="data-heading">⚠ DATA EXPOSURE WARNING</div>
-
-        <p class="data-description">
-            In a real security breach, compromised personal information
-            could potentially be accessed, copied, or transferred to
-            unauthorized parties. Such information may also be offered
-            for sale on underground or Dark Web marketplaces.
-        </p>
-
-        <div class="risk-row">
-            <span class="risk-name">Personal information</span>
-            <span class="risk-status">POTENTIAL RISK</span>
-        </div>
-
-        <div class="risk-row">
-            <span class="risk-name">Login credentials</span>
-            <span class="risk-status">POTENTIAL RISK</span>
-        </div>
-
-        <div class="risk-row">
-            <span class="risk-name">Financial information</span>
-            <span class="risk-status">POTENTIAL RISK</span>
-        </div>
-
-        <div class="risk-row">
-            <span class="risk-name">Private files and documents</span>
-            <span class="risk-status">POTENTIAL RISK</span>
-        </div>
-    </div>
-
-    <div class="panel">
-        <div class="panel-title">SECURITY INCIDENT STATUS</div>
-
-        <div class="status-row">
-            <span class="status-label">INCIDENT LEVEL</span>
-            <span class="status-value">CRITICAL / LEVEL 5</span>
-        </div>
-
-        <div class="status-row">
-            <span class="status-label">THREAT LEVEL</span>
-            <span class="status-value">EXTREME</span>
-        </div>
-
-        <div class="status-row">
-            <span class="status-label">SYSTEM STATUS</span>
-            <span class="status-value">COMPROMISED</span>
-        </div>
-
-        <div class="status-row">
-            <span class="status-label">DATA INTEGRITY</span>
-            <span class="status-value">UNVERIFIED</span>
-        </div>
-
-        <div class="status-row">
-            <span class="status-label">RECOVERY STATUS</span>
-            <span class="status-value">UNDER REVIEW</span>
-        </div>
-
-        <div class="final-status">
-            ☠ SECURITY STATUS: CRITICAL ☠
-        </div>
-    </div>
-
-    <div class="footer">
-        SECURITY INCIDENT ·<br>
-    </div>
-
-</div>
-
-<div id="prankReveal">
-    <div class="reveal-content">
-        <h2>😄 PRANK!</h2>
-        <p>
-            No system was breached.<br>
-            No personal information was accessed, copied or sold.<br>
-            Nothing was damaged or deleted.<br><br>
-            Everything is fine! 😄
-        </p>
-        <button onclick="closePrank()">CLOSE</button>
-    </div>
-</div>
-
-<script>
-/* Live Tashkent date and time */
-function updateClock() {
-    const now = new Date();
-
-    const dateOptions = {
-        timeZone: "Asia/Tashkent",
-        year: "numeric",
-        month: "long",
-        day: "2-digit",
-        weekday: "long"
-    };
-
-    const timeOptions = {
-        timeZone: "Asia/Tashkent",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-    };
-
-    document.getElementById("date").textContent =
-        new Intl.DateTimeFormat("en-US", dateOptions).format(now);
-
-    document.getElementById("time").textContent =
-        new Intl.DateTimeFormat("en-GB", timeOptions).format(now);
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* Click the skull 50 times to reveal the prank */
-let skullClicks = 0;
-
-document.getElementById("skull").addEventListener("click", function() {
-    skullClicks++;
-
-    if (skullClicks >= 50) {
-        document.getElementById("prankReveal").style.display = "flex";
-    }
-});
-
-function closePrank() {
-    document.getElementById("prankReveal").style.display = "none";
-}
-</script>
-
+</main>
+<script src="content-manager.js"></script>
 </body>
 </html>
